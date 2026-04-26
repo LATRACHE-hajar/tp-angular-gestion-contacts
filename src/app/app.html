@@ -342,3 +342,7 @@
 
 
 <router-outlet />
+<app-liste-contacts
+[contacts]="mesContacts"
+(contactSupprime)="supprimerContact($event)">
+</app-liste-contacts>

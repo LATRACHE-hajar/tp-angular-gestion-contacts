@@ -1,0 +1,26 @@
+<!-- liste-contacts.component.html -->
+<div>
+<h2>Liste des Contacts ({{ contacts.length }})</h2>
+<!-- Message si liste vide -->
+<p *ngIf="contacts.length === 0">
+Aucun contact pour le moment.
+</p>
+<!-- Affichage si liste non vide -->
+<ul *ngIf="contacts.length > 0">
+<li *ngFor="let c of contacts; let i = index">
+<span>{{ i + 1 }}.</span>
+<strong> {{ c.nom }} </strong>
+— {{ c.email }}
+<small *ngIf="c.telephone"> | {{ c.telephone }}</small>
+</li>
+</ul>
+</div>
+<p *ngIf="nombreAjouts > 0">
+{{ nombreAjouts }} contact(s) ajouté(s) depuis le chargement
+</p>
+<small>Liste chargée à : {{ dateChargement }}</small>
+
+<li *ngFor="let c of contacts; let i = index">
+{{ i+1 }}. <strong>{{ c.nom }}</strong> — {{ c.email }}
+<button (click)="supprimer(i)">❌</button>
+</li>
